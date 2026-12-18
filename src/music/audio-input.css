@@ -1,0 +1,55 @@
+.audio-recorder .input-picker {
+  min-width: 0;
+  padding: 5px 14px 13px;
+  border: 1px solid #665b70;
+  border-radius: 14px 6px;
+  background: #26242ef2;
+}
+.input-picker__header, .input-picker__header > span, .input-picker__find {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.input-picker__header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  color: #ede7f8;
+  font-size: 14px;
+  font-weight: 650;
+}
+.input-picker__header > span { min-height: 36px; }
+.input-picker__header > span svg, .input-picker__header .input-picker__find { color: #d3bdf9; }
+.input-picker__header .input-picker__find {
+  padding: 0 2px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.input-picker__find:hover:not(:disabled) { text-decoration: underline; }
+.input-picker__controls { display: flex; gap: 9px; flex-wrap: wrap; }
+.input-picker__controls select {
+  flex: 2 1 190px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px solid #746a7f;
+  background: #18181f;
+  color: #f0ebf9;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.input-picker__controls select + select { flex: 1 1 150px; }
+.input-picker > p { font-size: 12px; line-height: 1.6; margin: 10px 0 0; color: #c6bdcf; }
+.input-picker > .input-picker__warning { color: #ffc9af; }
+.audio-recorder .audio-recorder__active-input {
+  font-size: 13px;
+  color: #d6c6ef;
+  text-align: center;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.audio-recorder .audio-recorder__actions .audio-recorder__save { text-decoration: none; }

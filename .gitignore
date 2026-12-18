@@ -1,0 +1,47 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+ios/App/Pods/
+ios/App/build/
+.qa/
+
+# Private mobile signing material
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+keystore.properties
+
+# Device-local HTTPS keys and certificates; never publish or commit these.
+.certs/
+*.pem
+*.key
+
+# Runtime data, exported recordings and local artifacts
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.cer
+*.crt
+*.pfx
+*.wav
+!public/audio/demos/dusk.wav
+!public/audio/demos/midnight.wav
+!public/audio/demos/orbit.wav
+!public/audio/demos/static.wav
+!public/audio/demos/tide.wav
+!public/audio/demos/window.wav
+output/
+uploads/

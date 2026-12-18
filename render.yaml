@@ -1,0 +1,29 @@
+# Paid resources: review the Render quote before applying this Blueprint.
+services:
+  - type: web
+    name: aftertake
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm test && pnpm build
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data/aftertake
+      - key: SEED_DEMO
+        value: "false"
+      # Enable SMTP only after configuring the verified sender and secrets.
+      # Follow docs/EMAIL.md; file delivery is forbidden in production.
+      - key: MAIL_MODE
+        value: disabled
+    disk:
+      name: aftertake-data
+      mountPath: /var/data
+      sizeGB: 1

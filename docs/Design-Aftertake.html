@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aftertake · Design study</title>
+<style>
+:root{--ink:#17221e;--paper:#f6f5ee;--muted:#58635d;--lime:#cefa83;--lilac:#ccb6fb;--coral:#ffb19b;--stroke:#cfD3c7;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{text-underline-offset:4px;text-decoration-thickness:1px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9870eb;outline-offset:4px}button:hover,a:hover{opacity:.83}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.04em}svg{display:block;max-width:100%}button svg{flex-shrink:0}small,.mono{font:600 11px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.wrap{max-width:1360px;padding:0 clamp(20px,5vw,78px);margin:auto}
+header,.brand,.top,.split,.player,.row,.pill,.footer,.sample,.actions,.chip,.note,.switch,.tap,.tabbar,.person,.mini{display:flex;align-items:center}
+header,.top,.split,.row,.sample,.footer,.person{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--stroke);gap:18px}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.6px;gap:10px}.brand svg{background:var(--ink);border-radius:11px;width:36px;height:36px;padding:5px;color:var(--lime)}
+header .mono{margin-left:auto;color:var(--muted)}header a{font-size:14px;font-weight:650;text-decoration:none}
+.intro{padding:42px 0 32px;display:grid;grid-template-columns:1.42fr 1fr;align-items:end;gap:4%}
+.kicker{display:flex;align-items:center;gap:9px;color:#516456;margin-bottom:12px}.kicker i{width:7px;height:7px;background:#588032;border-radius:50%}h1{font-size:clamp(42px,5.05vw,75px);letter-spacing:-.062em;line-height:1.03;font-weight:700}h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.057em} .intro p{font-size:clamp(16px,1.3vw,20px);color:var(--muted);max-width:450px;line-height:1.5;padding-bottom:3px}
+.tabbar{gap:7px;margin-bottom:17px;flex-wrap:wrap}.tabbar button{padding:11px 20px;font-size:15px;display:flex;align-items:center;gap:11px;border:1px solid var(--stroke);font-weight:650;border-radius:30px}
+.tabbar button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}.tabbar b{font:12px var(--mono);color:#607464}.tabbar button[aria-pressed=true] b{color:var(--lime)}
+.tabbar small{margin-left:auto;color:#5e6a64;font-weight:500;letter-spacing:.03em}
+.spread{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);gap:clamp(25px,4vw,70px);align-items:start}
+.demo{background:#15211d;border-radius:26px;min-width:0;color:#f8f8ef;position:relative;overflow:hidden;padding:clamp(22px,2.4vw,38px);isolation:isolate;box-shadow:0 10px 24px #17221e0e}
+.demo:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse at 116% 18%,transparent 0 11px,#a5c4ba10 12px,transparent 13px 15px);mask-image:linear-gradient(260deg,#000,transparent 65%)}
+.top{margin-bottom:24px;gap:12px}.top .mono{color:#d8dfd8;font-weight:500}.top .mono:last-child{letter-spacing:.02em;color:#a6b5ad;text-align:right}.mini{gap:8px}.mini i{width:8px;height:8px;display:inline-block;background:var(--lime);border-radius:50%}.art{border-radius:16px;box-shadow:0 5px 20px #0001;overflow:hidden;aspect-ratio:1;align-self:start}.art svg{width:100%;height:auto}.track{display:grid;grid-template-columns:minmax(110px,29%) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:center}.track h2{font-size:clamp(27px,2.8vw,42px);font-weight:650;margin:10px 0 8px;line-height:1.04}
+.by,.meta{font-size:14px;color:#c0cbc1}.by{display:flex;align-items:center;gap:7px}.ava{display:inline-grid;place-items:center;background:var(--coral);color:#29242a;width:25px;height:25px;font-weight:800;font-size:12px;border-radius:50%}
+.chip{display:inline-flex;font-size:13px;font-weight:650;color:#243124;background:var(--lime);border-radius:7px;min-height:28px;padding:4px 10px;gap:6px;line-height:1.3}.meta{margin-top:13px;color:#b1c2ba}.player{gap:16px;margin-top:24px}.play{height:52px;width:52px;flex-shrink:0;border-radius:100%;display:grid;place-items:center;color:#14251e;background:var(--lime)}.play svg{width:22px;height:22px}
+.wave{height:66px;flex:1;position:relative;min-width:40px}.bars{height:100%;display:flex;align-items:center;justify-content:space-between;gap:2px}.bars i{min-width:1px;flex:1;background:#81948b;border-radius:9px}.bars .done{background:var(--lime)}.wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.wave:focus-within{outline:2px solid var(--lilac);outline-offset:3px}.marker{position:absolute;left:50%;height:100%;top:0;width:2px;background:var(--coral);pointer-events:none}.marker:before{content:'';position:absolute;top:-2px;left:-3px;height:8px;width:8px;border-radius:5px;background:var(--coral)}
+.time{font:13px/1.5 var(--mono);color:#f4f6ed}.time span{color:#aab8b1}.rule{margin:23px 0 18px;border:0;border-top:1px solid #35443e}
+.row{gap:15px}.row p{font-size:14px;color:#c7d2ca;display:flex;align-items:center;gap:9px;max-width:57%}.row p svg{flex-shrink:0}.tap{border-radius:12px;font-size:14px;font-weight:700;gap:10px;justify-content:center;min-height:46px;padding:12px 17px;background:var(--lime);color:#17241b;line-height:1.25;text-align:center}.tap svg{width:17px;height:17px}
+.panel[hidden],.copy[hidden],[hidden]{display:none!important}.copy{padding-top:12px}.copy>.mono{color:#526a59}.copy h2{font-size:clamp(28px,2.6vw,39px);line-height:1.07;font-weight:650;letter-spacing:-.045em;margin:12px 0 16px}.copy p{color:#44564c;line-height:1.5;margin:0 0 14px}.copy .refs{display:flex;gap:9px 14px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:21px 0}.copy .refs a:after,.source a:after{content:' ↗';font-size:.85em}
+.try{border-left:3px solid #7d669d;padding:2px 0 2px 15px;margin-top:21px;color:#514062;font-size:14px}
+.person{justify-content:flex-start;gap:20px;margin-top:8px}.person .art{width:106px;flex-shrink:0;border-radius:100%}.person h2{margin-bottom:6px;font-size:35px}.person p{color:#c6d3cb;font-size:15px}.person .chip{margin-top:9px;background:var(--lilac)}
+.sample{border-top:1px solid #394842;gap:15px;padding:13px 0;width:100%}.sample .plus{flex:1}.sample small{color:#bbc7be;text-transform:none;font:14px/1.4 'Segoe UI',sans-serif;letter-spacing:0;display:block}.sample b{font-size:16px}.sample .play{width:39px;height:39px;background:#31443b;color:var(--lime)}.sample.active .play{background:var(--lime);color:var(--ink)}.sample .play svg{width:17px;height:17px} .samples{margin:22px 0 5px}
+.switch{background:#0d1713;border:1px solid #384a40;border-radius:13px;padding:4px;gap:4px;margin-top:17px}.switch button{border-radius:9px;flex:1;text-align:center;padding:11px 5px;font-size:14px;font-weight:650}.switch button[aria-pressed=true]{background:var(--lilac);color:#251d34}.note{gap:13px;border-top:1px solid #384840;padding:16px 0 1px;width:100%;color:#e6ebe7;font-size:15px}.note span{font:600 13px var(--mono);background:#493a34;color:#ffc2ac;border-radius:6px;padding:5px 9px;white-space:nowrap}.note svg{margin-left:auto;max-width:18px}.song{font-size:clamp(25px,2.6vw,36px)}.studio .meta{margin:8px 0 18px}.studio .player{margin:21px 0 22px}
+.sources{margin-top:65px;border-top:1px solid var(--stroke);padding-top:37px}.sources h2,.testing h2{font-size:clamp(29px,3vw,44px);font-weight:650}.sources>.split>.mono{color:#57665e}.sources .split{gap:8px;flex-wrap:wrap}
+.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:23px 0 24px}
+.filters button{font-size:14px;padding:7px 14px;border:1px solid #c8d0c4;border-radius:20px}.filters button[aria-pressed=true]{background:#dae4d8;border-color:#799280}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.source{padding:21px 22px 23px;border:1px solid #cfd4cb;background:#ffffff75;border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.source h3{margin:9px 0 11px;font-size:23px;font-weight:650}.source p{font-size:15px;color:#425147;line-height:1.47;margin:0 0 17px}.source .links{margin-top:auto;display:flex;gap:13px;flex-wrap:wrap}.source a{font-weight:600;font-size:14px}.source .mono{color:#596864;font-size:10px}.source .mono:before{content:'';display:inline-block;width:10px;height:10px;border-radius:6px;margin-right:8px;background:#8271ad}.source[data-kind="audio"] .mono:before{background:#528257}.source[data-kind="artists"] .mono:before{background:#c66a54}
+.testing{padding:35px 0 12px;margin:55px 0 25px;border-top:1px solid var(--stroke)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:25px 0}.steps b{display:block;font-size:18px;margin:8px 0}.steps p{color:var(--muted);font-size:15px}.steps .mono{color:#607666}.footer{border-top:1px solid var(--stroke);padding:24px 0 50px;color:#616c63;font-size:13px;gap:25px}.footer p{max-width:790px}.footer a{flex-shrink:0}
+@media(max-width:980px){.wrap{padding:0 4vw}.intro{grid-template-columns:1.35fr 1fr;gap:20px}.spread{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.copy p{font-size:15px}.top{margin-bottom:20px}.demo{padding:24px}.track{grid-template-columns:31% 1fr}.track h2{font-size:29px}.tap{font-size:13px;padding:12px 13px}.row p{font-size:13px}.meta{font-size:13px}}
+@media(max-width:780px){.wrap{padding:0 5vw}header{height:67px}header .mono,.tabbar small{display:none}.intro,.spread{grid-template-columns:1fr}.intro{padding:30px 0 22px;gap:14px}.intro p{max-width:620px}.tabbar{flex-wrap:nowrap;gap:7px}.tabbar button{justify-content:center;white-space:nowrap;font-size:14px;gap:7px;padding:11px 16px}.spread{gap:18px}.demo{border-radius:20px}.copy{padding:4px 0}.copy h2{max-width:480px;margin-top:9px}.track h2{font-size:clamp(24px,6.6vw,36px)}.track{grid-template-columns:30% 1fr;gap:17px}.art{align-self:center}.sources{margin-top:40px}.steps{grid-template-columns:1fr;gap:23px}.footer{align-items:flex-start;flex-direction:column}.copy .refs{margin:16px 0}.play{height:45px;width:45px}.player{gap:13px}}
+@media(max-width:520px){h1{font-size:42px}.tabbar button{padding:10px 9px;flex:1}.tabbar b{font-size:11px}.demo{padding:19px}.top{margin-bottom:20px}.top .mono{font-size:10px}.grid{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column;gap:13px}.row p{max-width:100%;font-size:13px}.rule{margin:15px 0}.wave{height:50px}.time{font-size:11px}.time span{display:block}.bars{gap:1px}.meta{font-size:12px;margin-top:9px}.chip{font-size:12px}.track{grid-template-columns:29% 1fr;gap:14px}.track h2{margin:8px 0}.by{font-size:13px}.brand{font-size:24px}.person .art{width:77px}.person{gap:12px}.person h2{font-size:28px}.person p{font-size:13px}.person .chip{font-size:11px}.sample small{font-size:13px}.sample b{font-size:15px}.filters button{padding:7px 10px;font-size:13px}.note{font-size:14px;gap:8px}.copy .refs{font-size:14px}.switch button{font-size:13px}}
+@media(max-width:365px){.tabbar b{display:none}.track{grid-template-columns:1fr}.track .art{width:85px}.tabbar button{padding:9px}.filters{gap:5px}.filters button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.source,.copy{break-inside:avoid}.source[hidden]{display:flex!important}.copy[hidden]{display:block!important}.filters,.tabbar,.tap{display:none}.grid{grid-template-columns:1fr 1fr}.demo{print-color-adjust:exact}.spread{display:block}.source a:after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-weight:400}.copy{padding-top:25px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M7 5V19M17 5V19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M4 12H20M13 5L20 12 13 19"/></symbol>
+<symbol id="flower" viewBox="0 0 250 250">
+<rect width="250" height="250" fill="#c6b0f9"/>
+<circle cx="125" cy="125" r="95" fill="#ffb59b"/>
+<g id="petals" fill="#27352e"></g><circle cx="125" cy="125" r="30" fill="#dcfe8e"/><circle cx="125" cy="125" r="10" fill="#27352e"/>
+<g fill="none" stroke="#28382d" stroke-width="1.2"><path d="M14 23V14H23M227 14H236V23M14 227V236H23M227 236H236V227"/></g>
+</symbol>
+</defs></svg>
+<div class="wrap" id="sus">
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14v4M9 10v12M15 4v24M21 8v16M27 13v6" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></svg>aftertake.</div><span class="mono">Design study &nbsp; / &nbsp; 18 Dec 2026</span><a href="#surse">See all 11 sources ↓</a></header>
+<main>
+<section class="intro"><div><div class="kicker mono"><i></i>Interactive concept &nbsp;·&nbsp; 03 screens</div><h1>From idea <em>to song.</em></h1></div><p>What does the track need? Who could play it? How does it all sound together? Follow one collaboration across three screens.</p></section>
+<nav class="tabbar" aria-label="Concept screens">
+<button data-go="0" aria-pressed="true"><b>01</b> Ideas</button><button data-go="1" aria-pressed="false"><b>02</b> Artists</button><button data-go="2" aria-pressed="false"><b>03</b> Studio</button><small>Audio demo &nbsp; / &nbsp; 8 seconds</small></nav>
+<section class="spread">
+<div class="demo">
+<div class="panel" id="ideas">
+<div class="top"><div class="mini mono"><i></i>Open to collaboration</div><div class="mono">Neo-soul</div></div>
+<div class="track"><div class="art"><svg viewBox="0 0 250 250" aria-label="Cover art with a geometric flower"><use href="#flower"/></svg></div>
+<div><div class="chip">Need keys for the chorus</div><h2>After Midnight</h2><div class="by"><span class="ava">M</span> Mara Sol</div><p class="meta">90 BPM &nbsp; · &nbsp; C major &nbsp; · &nbsp; Remote</p></div></div>
+<div data-wave="a"></div>
+<hr class="rule">
+<div class="row"><p><svg width="18" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 12L11 15 16 9"/></svg>Ask Mara before downloading</p><button class="tap" data-go="1">Find a keyboardist <svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="panel" hidden id="artists">
+<div class="top"><div class="mini mono"><i></i>Available to collaborate</div><div class="mono">Demo profile</div></div>
+<div class="person"><div class="art"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffc19e"/><g transform="rotate(-25 60 60)" fill="none" stroke="#242f29" stroke-width="5"><path d="M-10 85Q16 90 19 43T45 54T76 56T104 49T130 38"/><path d="M-10 99Q16 104 19 57T45 68T76 70T104 63T130 52"/><path d="M-10 71Q16 76 19 29T45 40T76 42T104 35T130 24"/></g><circle cx="62" cy="49" r="15" fill="#cfef80"/></svg></div>
+<div><h2>Iris Vale</h2><p>Keys and arrangement · Brașov</p><span class="chip">Neo-soul &nbsp; / &nbsp; R&amp;B</span></div></div>
+<div class="samples">
+<button class="sample" data-sound="solo"><span class="play"><svg><use href="#play"/></svg></span><span class="plus"><b>Keys part</b><small>Performance · solo keys</small></span><span class="time">0:08</span></button>
+<button class="sample" data-sound="b"><span class="play"><svg><use href="#play"/></svg></span><span class="plus"><b>After Midnight</b><small>Arrangement · keys in the mix</small></span><span class="time">0:08</span></button>
+</div><div class="row"><p>Hear Iris’s part on its own and in the full mix.</p><button data-go="2" class="tap">Compare versions <svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="panel studio" hidden id="studio">
+<div class="top"><div class="mini mono"><i></i>Listening session</div><div class="mono">Mara + Iris</div></div>
+<h2 class="song">After Midnight</h2><p class="meta">Switch versions without losing your place · 90 BPM</p>
+<div class="switch" aria-label="Playback version"><button data-mix="a" aria-pressed="true">A &nbsp; Original</button><button data-mix="b" aria-pressed="false">B &nbsp; With keys</button></div>
+<div data-wave="compare"></div>
+<button class="note" data-cue="1"><span>0:01</span> Listen for the keys over this chord.<svg width="17" height="17"><use href="#play"/></svg></button>
+<button class="note" data-cue="4"><span>0:04</span> I’d leave more room for the vocal here.<svg width="17" height="17"><use href="#play"/></svg></button>
+</div>
+<p id="error" role="status" hidden></p>
+</div>
+<aside aria-live="polite">
+<article class="copy"><div class="mono">01 &nbsp; / &nbsp; Discovery</div><h2>Hear the track first.</h2><p>Aftertake currently opens with a large welcome message. Returning artists could see a playable idea and the part its creator needs at the top of the page.</p><p>On a phone, the role, play button and download terms fit on one screen. In the app, artists can already choose a microphone or audio interface and record a part.</p><div class="refs"><a href="#vampr">Vampr</a><a href="#splice">Splice</a><a href="#airgigs">AirGigs</a></div><div class="try">Press Play, then choose “Find a keyboardist” to meet Iris.</div></article>
+<article class="copy" hidden><div class="mono">02 &nbsp; / &nbsp; Finding an artist</div><h2>What did Iris play?</h2><p>In Ideas, the Keys filter finds tracks that need a keyboard player. In Artists, the same filter would find people who play keys.</p><p>Two samples with clear credits let you hear exactly what an artist contributed. Artists could invite each other through Aftertake’s existing chat, with the selected track attached to the conversation.</p><div class="refs"><a href="#fiverr">Fiverr</a><a href="#soundbetter">SoundBetter</a></div><div class="try">Play the keys on their own, then listen to the full arrangement.</div></article>
+<article class="copy" hidden><div class="mono">03 &nbsp; / &nbsp; Collaboration</div><h2>What changes at 0:04?</h2><p>Aftertake’s player already lets you adjust the volume of each part. Here the A/B switch lets you hear the difference without finding the passage again.</p><p>Each note could remember its timestamp and version. Iris’s revisions would stay together under her contribution. Another artist’s take would have its own history.</p><div class="refs"><a href="#talkback">talkback</a><a href="#soundcloud">SoundCloud</a><a href="#frame">Frame.io</a></div><div class="try">Tap the note at 0:04, then switch between A and B. Playback keeps going.</div></article>
+</aside>
+</section>
+<section class="sources" id="surse"><div class="split"><h2>Ideas worth trying</h2><span class="mono" id="count">11 platforms</span></div>
+<div class="filters" aria-label="Filter examples"><button data-filter="all" aria-pressed="true">All</button><button data-filter="audio" aria-pressed="false">Audio</button><button data-filter="artists" aria-pressed="false">Services and artists</button><button data-filter="team" aria-pressed="false">Teamwork</button></div>
+<div class="grid">
+<article id="vampr" class="source" data-kind="artists"><span class="mono">Services and artists</span><h3>Vampr</h3><p>Posts lead with the missing role and show the genre and location. The Aftertake card could put “Need keys for the chorus” above the title.</p><div class="links"><a href="https://vampr.me/" target="_blank" rel="noopener noreferrer">Collaboration posts</a><a href="https://framerusercontent.com/images/FAnAOBZ7RDB3rt0SvmWUgDigDg.webp?height=1010&amp;width=1600" target="_blank" rel="noopener noreferrer">Visual example</a></div></article>
+<article id="soundbetter" class="source" data-kind="artists"><span class="mono">Services and artists</span><h3>SoundBetter</h3><p>Play a sample right in the artist list, next to the artist’s specialty and description. Aftertake could also identify the part they played on each recording.</p><div class="links"><a href="https://soundbetter.com/s/singer-female" target="_blank" rel="noopener noreferrer">Vocalist directory</a></div></article>
+<article id="fiverr" class="source" data-kind="artists"><span class="mono">Services and artists</span><h3>Fiverr</h3><p>Active filters appear above results and can be removed one at a time. Artists can pin two portfolio projects. Both ideas fit Aftertake without adding prices or orders.</p><div class="links"><a href="https://help.fiverr.com/hc/en-us/articles/49421104364049-Searching-freelancers-and-services-on-Fiverr-A-Guide" target="_blank" rel="noopener noreferrer">Filters</a><a href="https://help.fiverr.com/hc/en-us/articles/4413134063633-Using-your-Fiverr-Portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a></div></article>
+<article id="airgigs" class="source" data-kind="artists"><span class="mono">Services and artists</span><h3>AirGigs</h3><p>A board for projects seeking musicians sits alongside the service directory. Aftertake could offer two starting points, one for finding a track and one for finding a collaborator.</p><div class="links"><a href="https://www.airgigs.com/job_board.php" target="_blank" rel="noopener noreferrer">Artists Wanted</a></div></article>
+<article id="splice" class="source" data-kind="audio"><span class="mono">Audio</span><h3>Splice</h3><p>Filter sounds by instrument, genre, tempo and key. Aftertake already has role and genre filters. An optional panel could add BPM and key while keeping tracks with no tempo listed easy to find.</p><div class="links"><a href="https://support.splice.com/en/articles/8652594-finding-sounds" target="_blank" rel="noopener noreferrer">Find sounds</a></div></article>
+<article id="soundcloud" class="source" data-kind="audio"><span class="mono">Audio</span><h3>SoundCloud</h3><p>On the web, comments attach to points on the waveform. The mobile app lists them chronologically. Aftertake could turn timestamps into large buttons below the player.</p><div class="links"><a href="https://help.soundcloud.com/hc/en-us/articles/115003566008-Comments" target="_blank" rel="noopener noreferrer">Web</a><a href="https://help.soundcloud.com/hc/en-us/articles/360007834253-Comments-on-Mobile-iOS-Android" target="_blank" rel="noopener noreferrer">Mobile</a></div></article>
+<article id="talkback" class="source" data-kind="audio"><span class="mono">Audio</span><h3>talkback</h3><p>Switch between mixes without losing your place and record an idea over them. A first comparison in Aftertake could pair the original with one contribution and keep the backing track at the same level.</p><div class="links"><a href="https://talkback.se/" target="_blank" rel="noopener noreferrer">Player features</a><a href="https://talkback.se/hero.webp?v=4" target="_blank" rel="noopener noreferrer">Official screenshot</a></div></article>
+<article id="bandlab" class="source" data-kind="audio"><span class="mono">Audio</span><h3>BandLab</h3><p>The project page brings revision history and collaborators together. Aftertake could add revision history to the idea page alongside the original, returned mixes and public discussion. Private messages stay separate.</p><div class="links"><a href="https://help.bandlab.com/hc/en-us/articles/4402292152857-Navigating-the-Project-Page" target="_blank" rel="noopener noreferrer">Project page</a></div></article>
+<article id="frame" class="source" data-kind="team"><span class="mono">Teamwork</span><h3>Frame.io</h3><p>One thumbnail can hold several revisions. Comments can cover a time range. A note on “Iris’s keys · v2 · 0:32–0:40” could stay attached to that passage even after v3 arrives.</p><div class="links"><a href="https://help.frame.io/en/articles/9101068-versioning-in-frame-io" target="_blank" rel="noopener noreferrer">Versions</a><a href="https://help.frame.io/en/articles/9105251-commenting-on-your-media" target="_blank" rel="noopener noreferrer">Time ranges</a><a href="https://help.frame.io/en/articles/9952618-comparison-viewer" target="_blank" rel="noopener noreferrer">Comparison</a></div></article>
+<article id="figma" class="source" data-kind="team"><span class="mono">Teamwork</span><h3>Figma</h3><p>Selecting a comment takes you to the relevant spot. You can reopen resolved threads. The studio could use the same controls to keep unanswered musical questions in view.</p><div class="links"><a href="https://help.figma.com/hc/en-us/articles/360041547593-View-and-manage-comments" target="_blank" rel="noopener noreferrer">Comments panel</a></div></article>
+<article id="linear" class="source" data-kind="team"><span class="mono">Teamwork</span><h3>Linear</h3><p>The inbox highlights updates that need attention. My studio could put “2 mixes to review” and “1 download request” at the top, with a direct link to each item.</p><div class="links"><a href="https://linear.app/docs/inbox" target="_blank" rel="noopener noreferrer">Inbox and priorities</a></div></article>
+</div></section>
+<section class="testing"><h2>What to test first</h2><div class="steps">
+<div><span class="mono">01 &nbsp; / &nbsp; First listen</span><b>A track on the first screen</b><p>Compare the current page with the compact concept. On a phone, how long does it take to press Play? Can artists tell what part is missing and whether they can download the track?</p></div>
+<div><span class="mono">02 &nbsp; / &nbsp; First contribution</span><b>Feedback on a passage</b><p>Ask an artist to find a note and compare two versions at the same point. Watch for repeated seeking and check whether they can identify the version the note refers to.</p></div>
+<div><span class="mono">03 &nbsp; / &nbsp; First invitation</span><b>From portfolio to conversation</b><p>Ask the creator to choose a collaborator from the samples. Can they identify who played each part and start a conversation about the right track?</p></div>
+</div></section>
+</main>
+<footer class="footer"><p>Aftertake · 18 December 2026. This study draws on public pages and official documentation. The concepts still need user testing. The browser synthesizes all audio locally. The artists are fictional. This prototype uses no Aftertake accounts or recordings.</p><a href="#sus">Back to top ↑</a></footer>
+</div>
+<script>
+'use strict';
+const all = selector => [...document.querySelectorAll(selector)];
+const $ = selector => document.querySelector(selector);
+const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+for(let n=0;n<21;n++){
+  const petal=document.createElementNS('http://www.w3.org/2000/svg','path');
+  petal.setAttribute('d','M123 119 Q72 57 112 13 Q156 8 130 118Z');
+  petal.setAttribute('transform','rotate('+(n*360/21)+' 125 125)');
+  $('#petals').append(petal);
+}
+all('[data-wave]').forEach((box,i)=>{
+  box.className='player';
+  box.innerHTML='<button class="play" data-sound="'+(i?'compare':'a')+'" aria-label="Play sample">'+icon('play')+'</button><div class="wave"><div class="bars" aria-hidden="true"></div>'+(i?'<div class="marker"></div>':'')+'<input type="range" min="0" max="8" step="0.01" value="0" aria-label="Playback position in seconds"></div><div class="time"><b>0:00</b> <span>/ 0:08</span></div>';
+});
+const hz = n => 440 * 2 ** ((n-69)/12);
+const rate = 24000, length = 8*rate, pi = Math.PI;
+const base = new Float32Array(length), keys = new Float32Array(length);
+function addWave(dest, start, dur, amplitude, signal) {
+  const offset=Math.round(start*rate);
+  for(let i=0;i<Math.floor(dur*rate) && offset+i<length;i++){
+    const t=i/rate;
+    dest[offset+i]+=amplitude*signal(t)*Math.min(1,t/.006,(dur-t)/.048);
+  }
+}
+function note(dest, start, dur, key, amp, type) {
+  const f=2*pi*hz(key);
+  addWave(dest,start,dur,amp,t=>Math.exp(-t*(type==='lead'?2.9:1.75))*
+    (Math.sin(f*t+.78*Math.sin(2*f*t)*Math.exp(-t*5))+.18*Math.sin(f*t*2.002)+.085*Math.sin(3*f*t)));
+}
+const chords=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[55,59,62,69]];
+const rhythm=[0,2/3,1+1/3,2,2+2/3,3+1/3,4,4+2/3,5+1/3,6,6+2/3,7+1/3];
+let noise=7919;
+function random(){noise=(Math.imul(noise,1664525)+1013904223)>>>0;return noise/2147483648-1}
+for(let bar=0;bar<4;bar++){
+  const start=bar*2, chord=chords[bar];
+  note(base,start,1.14,chord[0]-12,.245,'bass');
+  note(base,start+1.36,.48,chord[0]-5,.135,'bass');
+  chord.slice(1).forEach((m,j)=>note(base,start+.012*j,1.9,m,.057,'chord'));
+  const melody=[[76,72,69],[71,74,79],[77,76,72],[71,69,67]][bar];
+  melody.forEach((m,j)=>{const onset=start+[.16,.85,1.38][j];note(keys,onset,.61,m,.17,'lead');note(keys,onset+.19,.48,m,.032,'lead')});
+}
+rhythm.forEach((t,i)=>{
+  if(i%3===0 || i%6===5)addWave(base,t,.3,.22,x=>Math.sin(2*pi*(45*x+1.65*(1-Math.exp(-x*27))))*Math.exp(-x*13));
+  if(i%3===1)addWave(base,t+.016,.17,.085,x=>random()*Math.exp(-22*x));
+  addWave(base,t,.05,.033,x=>random()*Math.exp(-x*60));
+  addWave(base,t+.352,.05,.026,x=>random()*Math.exp(-x*50));
+});
+const binCount=74;
+function showWave(box,withKeys){
+  const heights=Array.from({length:binCount},(_,i)=>{
+    let sum=0;
+    const k=Math.floor(length/binCount);
+    for(let j=0;j<k;j+=4){
+      const ix=i*k+j, sample=base[ix]+(withKeys?keys[ix]:0);
+      sum+=sample*sample;
+    }
+    return Math.sqrt(sum/k);
+  });
+  const peak=Math.max(...heights);
+  box.querySelector('.bars').innerHTML=heights.map(h=>'<i style="height:'+Math.max(7,94*h/peak)+'%"></i>').join('');
+}
+const waves=all('[data-wave]');
+waves.forEach(box=>showWave(box,false));
+let ctx=null,sources=[],gains=[],start=0,position=0,playing=false,selected='a',mix='a',frame=0,run=0;
+function currentTime(){return playing?Math.max(0,Math.min(8,ctx.currentTime-start)):position}
+function draw(){
+  const time=currentTime();
+  for(const box of waves){
+    box.querySelector('.time b').textContent='0:0'+Math.floor(time);
+    box.querySelector('input').value=time;
+    box.querySelectorAll('.bars i').forEach((bar,i)=>bar.classList.toggle('done',i/binCount<time/8));
+  }
+  if(playing && time>=8){stopPlayback(true);return}
+  if(playing)frame=requestAnimationFrame(draw);
+}
+function indicators(){
+  for(const button of all('[data-sound]')){
+    const active=playing && selected===button.dataset.sound;
+    button.classList.toggle('active',active);
+    button.querySelector('use').setAttribute('href',active?'#pause':'#play');
+    if(button.classList.contains('play'))button.setAttribute('aria-label',active?'Pause':'Play sample');
+    else button.setAttribute('aria-pressed',String(active));
+  }
+}
+function stopPlayback(reset){
+  ++run;
+  position=reset?0:currentTime();
+  playing=false;
+  cancelAnimationFrame(frame);
+  for(const src of sources){try{src.stop()}catch{}src.disconnect()}
+  gains.forEach(g=>g.disconnect());
+  gains=[];sources=[];
+  indicators();draw();
+}
+async function startPlayback(mode,from=0){
+  stopPlayback(true);
+  const session=run;
+  try {
+    ctx=ctx||new AudioContext();
+    if(ctx.state!=='running')await ctx.resume();
+    if(session!==run)return;
+    selected=mode;
+    position=from>=8?0:from;
+    const time=ctx.currentTime+.02;
+    start=time-position;
+    [base,keys].forEach((samples,i)=>{
+      const buffer=ctx.createBuffer(1,length,rate);
+      buffer.getChannelData(0).set(samples);
+      const src=ctx.createBufferSource(),gain=ctx.createGain();
+      const version=mode==='compare'?mix:mode;
+      gain.gain.value=(i===0?version!=='solo':version!=='a') ? .8 : 0;
+      src.buffer=buffer;src.connect(gain);gain.connect(ctx.destination);
+      sources.push(src);gains.push(gain);src.start(time,position);
+    });
+    playing=true;indicators();draw();$('#error').hidden=true;
+  }catch{stopPlayback(true);$('#error').hidden=false;$('#error').textContent='Playback couldn’t start. Try again in a browser that supports Web Audio.'}
+}
+all('[data-sound]').forEach(btn=>btn.addEventListener('click',()=>{
+  const mode=btn.dataset.sound;
+  if(playing&&selected===mode)stopPlayback(false);
+  else startPlayback(mode,selected===mode?position:0);
+}));
+for(const box of waves){
+  const input=box.querySelector('input');
+  input.addEventListener('input',()=>{
+    const time=Number(input.value);
+    const mode=box.querySelector('[data-sound]').dataset.sound;
+    if(playing)startPlayback(mode,time);else{position=time;selected=mode;draw()}
+  });
+}
+function changeMix(value){
+  mix=value;
+  all('[data-mix]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mix===mix)));
+  if(playing&&selected==='compare')gains[1].gain.setTargetAtTime(mix==='b' ? .8 : 0,ctx.currentTime,.009);
+  showWave(waves[1],mix==='b');
+  if(!playing)draw();
+}
+all('[data-mix]').forEach(btn=>btn.addEventListener('click',()=>changeMix(btn.dataset.mix)));
+all('[data-cue]').forEach(btn=>btn.addEventListener('click',()=>{
+  changeMix('b');startPlayback('compare',Number(btn.dataset.cue));
+}));
+all('[data-go]').forEach(btn=>btn.addEventListener('click',()=>{
+  const n=Number(btn.dataset.go);
+  stopPlayback(true);
+  all('.tabbar button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+  for(const group of ['.panel','.copy'])all(group).forEach((el,i)=>el.hidden=i!==n);
+  if(n===2)changeMix('a');
+  if($('.tabbar').getBoundingClientRect().top<0) $('.tabbar').scrollIntoView({block:'start'});
+}));
+all('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+  const kind=btn.dataset.filter;
+  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  all('.source').forEach(item=>item.hidden=kind!=='all'&&kind!==item.dataset.kind);
+  $('#count').textContent=all('.source:not([hidden])').length+' platforms';
+}));
+all('.refs a').forEach(link=>link.addEventListener('click',()=>$('[data-filter="all"]').click()));
+window.addEventListener('pagehide',()=>stopPlayback(true));
+</script>
+</body>
+</html>
